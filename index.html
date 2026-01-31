@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Gymnasiast & Developer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* * SWISS STYLE DESIGN SYSTEM 
+         * Prinzipien: Grid, Asymmetrie, Typografie, Kontrast.
+         */
+
+        :root {
+            /* Farbpalette: Minimalistisch */
+            --bg-color: #FFFFFF;
+            --text-color: #000000;
+            --accent-color: #FF3B30; /* Swiss Red */
+            
+            /* Spacing & Grid */
+            --grid-gap: 2rem;
+            --section-padding: 8rem 0;
+            
+            /* Typografie */
+            --font-main: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        /* Reset & Basics */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Hilfsklassen für Selektion */
+        ::selection {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* * LAYOUT & GRID SYSTEM 
+         * Asymmetrisches Layout: Links Titel/Metadaten, Rechts Inhalt.
+         */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 5vw;
+        }
+
+        section {
+            padding: var(--section-padding);
+            border-top: 2px solid var(--text-color); /* Harte Trennlinien */
+        }
+
+        /* CSS Grid für die Sektionen */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile First */
+            gap: var(--grid-gap);
+        }
+
+        @media (min-width: 900px) {
+            .grid-layout {
+                grid-template-columns: 3fr 7fr; /* Asymmetrischer Split (ca. 30/70) */
+            }
+        }
+
+        /* * TYPOGRAFIE 
+         */
+        h1 {
+            font-weight: 800;
+            font-size: clamp(3rem, 12vw, 9rem); /* Massive, responsive Größe */
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        p, li {
+            font-size: 1.125rem;
+            font-weight: 400;
+            max-width: 65ch; /* Optimale Leselänge */
+            color: #1a1a1a;
+        }
+
+        /* Links: Funktional, kein Unterstreichungs-Chaos, Hover-Effekt */
+        a {
+            color: var(--text-color);
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            font-weight: 600;
+        }
+
+        a:hover {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* * KOMPONENTEN 
+         */
+
+        /* Header Specifics */
+        header {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5vw;
+        }
+
+        .hero-lead {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 300;
+            max-width: 800px;
+            margin-top: 1rem;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: var(--text-color);
+            color: var(--bg-color);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            /* Border-Radius 0 für Swiss Style */
+            border-radius: 0; 
+        }
+
+        /* Timeline / Education List */
+        .timeline-item {
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .timeline-date {
+            font-family: monospace; /* Technischer Kontrast */
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        /* Project Grid innerhalb des Inhaltsbereichs */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 600px) {
+            .project-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .project-card {
+            border: 2px solid #e5e5e5;
+            padding: 1.5rem;
+            transition: border-color 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            border-color: var(--text-color);
+        }
+
+        .project-tags {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+            font-family: monospace;
+        }
+
+        /* Skills List */
+        .skills-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skills-list li {
+            border: 1px solid var(--text-color);
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Kontakt Footer */
+        footer {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: var(--section-padding);
+            padding-left: 5vw;
+            padding-right: 5vw;
+        }
+
+        footer h2 {
+            color: var(--bg-color);
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+        }
+
+        footer a {
+            color: var(--bg-color);
+            font-size: 1.5rem;
+            margin-right: 2rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        footer a:hover {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <span class="status-badge">Portfolio 2026</span>
+            <h1>Lukas<br>Muster</h1> <p class="hero-lead">
+                Gymnasiast. Tech-Enthusiast. <span style="color: var(--accent-color)">Problem Solver.</span><br>
+                Fokussiert auf klare Ästhetik und effizienten Code.
+            </p>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="about" class="grid-layout">
+            <div class="section-title">
+                <h2>01. Über Mich</h2>
+            </div>
+            <div class="section-content">
+                <p>
+                    Ich bin ein 16-jähriger Schüler an einem Schweizer Gymnasium mit Schwerpunktfach Physik & Anwendungen der Mathematik. 
+                    Meine Faszination gilt der Schnittstelle zwischen logischer Struktur und visuellem Design.
+                </p>
+                <br>
+                <p>
+                    Neben der Schule verbringe ich meine Zeit im Terminal, baue mein Home Lab aus oder beschäftige mich mit den Grundlagen von Web-Technologien. 
+                    Mein Ziel ist ein Studium an der ETH Zürich im Bereich Informatik oder Elektrotechnik.
+                </p>
+            </div>
+        </section>
+
+        <section id="education" class="grid-layout">
+            <div class="section-title">
+                <h2>02. Werdegang</h2>
+            </div>
+            <div class="section-content">
+                
+                <div class="timeline-item">
+                    <span class="timeline-date">2022 – Heute</span>
+                    <h3>Kantonsschule Zürich Nord</h3>
+                    <p>Gymnasiale Matura. Schwerpunktfach: PAM (Physik & Anwendungen der Mathematik).<br>Wahlfach: Informatik.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">2016 – 2022</span>
+                    <h3>Primarschule & Sekundarschule A</h3>
+                    <p>Abschluss mit Auszeichnung. Frühes Interesse an MINT-Fächern.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="projects" class="grid-layout">
+            <div class="section-title">
+                <h2>03. Projekte & Skills</h2>
+            </div>
+            <div class="section-content">
+                
+                <h3>Technische Fähigkeiten</h3>
+                <ul class="skills-list" style="margin-bottom: 3rem;">
+                    <li>HTML5 / CSS3</li>
+                    <li>Python</li>
+                    <li>Linux (Bash)</li>
+                    <li>Git</li>
+                    <li>LaTeX</li>
+                </ul>
+
+                <h3>Ausgewählte Arbeiten</h3>
+                <div class="project-grid">
+                    <a href="#" class="project-card">
+                        <div>
+                            <h3>Raspberry Pi Home Server</h3>
+                            <p style="font-size: 0.95rem; margin-top: 0.5rem;">Einrichtung eines lokalen Netzwerks mit Pi-hole für DNS-Blocking und einem einfachen Webserver (Nginx).</p>
+                        </div>
+                        <div class="project-tags">#Linux #Networking #Hardware</div>
+                    </a>
+
+                    <a href="#" class="project-card">
+                        <div>
+                            <h3>Python Datenanalyse</h3>
+                            <p style="font-size: 0.95rem; margin-top: 0.5rem;">Schulprojekt zur Analyse von Klimadaten der Station Zürich-Fluntern mittels Pandas und Matplotlib.</p>
+                        </div>
+                        <div class="project-tags">#Python #DataScience #Schule</div>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>Interessiert an<br>Zusammenarbeit?</h2>
+        <div>
+            <a href="mailto:deine.email@beispiel.ch">Email schreiben ↗</a>
+            <a href="https://github.com" target="_blank">GitHub ↗</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn ↗</a>
+        </div>
+        <br><br>
+        <p style="font-size: 0.8rem; color: #666; font-family: monospace;">
+            © 2026 Lukas Muster. Designed in Switzerland. No Frameworks used.
+        </p>
+    </footer>
+
+</body>
+</html>
