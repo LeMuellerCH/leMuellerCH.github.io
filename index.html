@@ -1,16 +1,38 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Max Müller — Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <title>Portfolio | Gymnasiast & Developer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <style>
-        /* Reset & Base */
+        /* * SWISS STYLE DESIGN SYSTEM 
+         * Prinzipien: Grid, Asymmetrie, Typografie, Kontrast.
+         */
+
+        :root {
+            /* Farbpalette: Minimalistisch */
+            --bg-color: #FFFFFF;
+            --text-color: #000000;
+            --accent-color: #dc143c; /* Swiss Red */
+            
+            /* Spacing & Grid */
+            --grid-gap: 2rem;
+            --section-padding: 8rem 0;
+            
+            /* Typografie */
+            --font-main: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        /* Reset & Basics */
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         html {
@@ -19,19 +41,64 @@
         }
 
         body {
-            font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
             line-height: 1.4;
-            color: #000;
-            background-color: #fff;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
         }
 
-        /* Swiss Design Grid System */
+        /* Hilfsklassen für Selektion */
+        ::selection {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* * HEADER STYLES (from new code)
+         */
+        header {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5vw;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: var(--text-color);
+            color: var(--bg-color);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            border-radius: 0; 
+        }
+
+        header h1 {
+            font-weight: 800;
+            font-size: clamp(3rem, 12vw, 9rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+        }
+
+        .hero-lead {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 300;
+            max-width: 800px;
+            margin-top: 1rem;
+        }
+
+        /* * MAIN CONTENT STYLES (from my original code)
+         */
         .container {
             display: grid;
             grid-template-columns: 1fr minmax(0, 1200px) 1fr;
-            min-height: 100vh;
         }
 
         .content {
@@ -42,15 +109,8 @@
             padding: 3rem 2rem;
         }
 
-        /* Typography Hierarchy */
-        h1 {
-            font-size: clamp(3rem, 8vw, 6rem);
-            font-weight: 900;
-            line-height: 0.85;
-            letter-spacing: -0.02em;
-        }
-
-        h2 {
+        /* Typography Hierarchy for main content */
+        .content h2 {
             font-size: clamp(1.5rem, 4vw, 2.5rem);
             font-weight: 700;
             line-height: 1.1;
@@ -58,14 +118,14 @@
             margin-bottom: 1.5rem;
         }
 
-        h3 {
+        .content h3 {
             font-size: 1.25rem;
             font-weight: 500;
             line-height: 1.2;
             margin-bottom: 0.5rem;
         }
 
-        p {
+        .content p {
             font-size: 1rem;
             font-weight: 400;
             line-height: 1.6;
@@ -80,47 +140,26 @@
 
         /* Swiss Red Accent */
         .accent {
-            color: #dc143c;
+            color: var(--accent-color);
         }
 
         /* Layout Sections */
-        .hero {
-            grid-column: 1 / 8;
-            grid-row: 1;
-            padding-top: 2rem;
-        }
-
-        .hero-meta {
-            grid-column: 9 / 13;
-            grid-row: 1;
-            align-self: end;
-            padding-bottom: 1rem;
-        }
-
         .about {
             grid-column: 1 / 9;
-            grid-row: 2;
+            grid-row: 1;
             margin-top: 6rem;
         }
 
         .education {
             grid-column: 1 / 7;
-            grid-row: 3;
+            grid-row: 2;
             margin-top: 4rem;
         }
 
         .skills {
             grid-column: 8 / 13;
-            grid-row: 3;
+            grid-row: 2;
             margin-top: 4rem;
-        }
-
-        .contact {
-            grid-column: 1 / 13;
-            grid-row: 4;
-            margin-top: 6rem;
-            padding-top: 2rem;
-            border-top: 2px solid #000;
         }
 
         /* Lists */
@@ -166,42 +205,51 @@
         }
 
         /* Links */
-        a {
+        .content a {
             color: inherit;
             text-decoration: none;
             border-bottom: 1px solid currentColor;
             transition: border-bottom-color 0.2s ease;
         }
 
-        a:hover {
-            border-bottom-color: #dc143c;
-            color: #dc143c;
+        .content a:hover {
+            border-bottom-color: var(--accent-color);
+            color: var(--accent-color);
         }
 
-        .contact-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+        /* * FOOTER STYLES (from new code)
+         */
+        footer {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+            padding: var(--section-padding);
+            padding-left: 5vw;
+            padding-right: 5vw;
+            margin-top: 4rem;
         }
 
-        .contact-item {
-            padding: 1rem 0;
-            border-bottom: 2px solid #000;
+        footer h2 {
+            color: var(--bg-color);
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            font-weight: 800;
         }
 
-        .contact-item h3 {
-            font-size: 0.875rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 0.5rem;
-            opacity: 0.7;
+        footer a {
+            color: var(--bg-color);
+            font-size: 1.5rem;
+            margin-right: 2rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s ease;
+            font-weight: 600;
         }
-
-        .contact-item a {
-            font-weight: 500;
-            border: none;
+        
+        footer a:hover {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
         }
 
         /* Responsive Design */
@@ -212,34 +260,21 @@
                 padding: 2rem 1.5rem;
             }
 
-            .hero,
-            .hero-meta,
             .about,
             .education,
-            .skills,
-            .contact {
+            .skills {
                 grid-column: 1;
                 grid-row: auto;
                 margin-top: 3rem;
             }
 
-            .hero {
+            .about {
                 margin-top: 0;
-            }
-
-            .hero-meta {
-                margin-top: 1rem;
-                align-self: start;
             }
 
             .timeline li {
                 grid-template-columns: 1fr;
                 gap: 0.5rem;
-            }
-
-            .contact-links {
-                grid-template-columns: 1fr;
-                gap: 1rem;
             }
         }
 
@@ -248,31 +283,36 @@
                 padding: 1.5rem 1rem;
             }
 
-            h1 {
-                font-size: 2.5rem;
+            header {
+                padding: 0 1rem;
             }
 
-            h2 {
-                font-size: 1.75rem;
+            footer {
+                padding-left: 1rem;
+                padding-right: 1rem;
             }
         }
     </style>
 </head>
 <body>
+
+    <header>
+        <div>
+            <span class="status-badge">Portfolio 2026</span>
+            <h1>Max<br>Müller</h1>
+            <p class="hero-lead">
+                Gymnasiast. Tech-Enthusiast. <span style="color: var(--accent-color)">Problem Solver.</span><br>
+                Fokussiert auf klare Ästhetik und effizienten Code.
+            </p>
+        </div>
+    </header>
+
     <div class="container">
         <div class="content">
-            <header class="hero">
-                <h1>Max<br>Müller</h1>
-            </header>
-            
-            <div class="hero-meta">
-                <p class="lead">Gymnasiast<br>Tech-Enthusiast<br><span class="accent">Zürich</span></p>
-            </div>
-
             <section class="about">
                 <h2>Über mich</h2>
                 <p class="lead">16-jähriger Schüler am Kantonsgymnasium Zürich mit Schwerpunkt Physik und Anwendungen der Mathematik. Mein Ziel ist es, an der ETH Zürich Informatik oder Elektrotechnik zu studieren.</p>
-                <p>Ich interessiere mich für Technologie, Programmierung und digitale Innovation. In meiner Freizeit beschäftige ich mich mit Home Lab Projekten, lerne neue Programmiersprachen und entwickle kleine Software-Lösungen für den Schulalltag.</p>
+                <p>Ich interessiere mich für Technologie, Programmierung und digitale Innovation. In meiner Freizeit beschäftige mich mit Home Lab Projekten, lerne neue Programmiersprachen und entwickle kleine Software-Lösungen für den Schulalltag.</p>
             </section>
 
             <section class="education">
@@ -328,25 +368,21 @@
                     </div>
                 </div>
             </section>
-
-            <footer class="contact">
-                <h2>Kontakt</h2>
-                <div class="contact-links">
-                    <div class="contact-item">
-                        <h3>E-Mail</h3>
-                        <a href="mailto:max.mueller@student.ch">max.mueller@student.ch</a>
-                    </div>
-                    <div class="contact-item">
-                        <h3>GitHub</h3>
-                        <a href="https://github.com/maxmueller" target="_blank" rel="noopener">github.com/maxmueller</a>
-                    </div>
-                    <div class="contact-item">
-                        <h3>LinkedIn</h3>
-                        <a href="https://linkedin.com/in/maxmueller" target="_blank" rel="noopener">linkedin.com/in/maxmueller</a>
-                    </div>
-                </div>
-            </footer>
         </div>
     </div>
+
+    <footer>
+        <h2>Interessiert an<br>Zusammenarbeit?</h2>
+        <div>
+            <a href="mailto:max.mueller@student.ch">Email schreiben ↗</a>
+            <a href="https://github.com/maxmueller" target="_blank">GitHub ↗</a>
+            <a href="https://linkedin.com/in/maxmueller" target="_blank">LinkedIn ↗</a>
+        </div>
+        <br><br>
+        <p style="font-size: 0.8rem; color: #666; font-family: monospace;">
+            © 2026 Max Müller. Designed in Switzerland. No Frameworks used.
+        </p>
+    </footer>
+
 </body>
 </html>
